@@ -37,7 +37,8 @@ struct ratt_dos_info {
 const static struct ratt_dos_info ratt_dos_infos[] = {
     { TRKTYP_ratt_dos_1800, 0xeff478edu, 0xbffb7e5eu, 0x4522 },
     { TRKTYP_ratt_dos_1810, 0xeff478edu, 0xbffb7e5eu, 0x4522 },
-    { TRKTYP_ratt_dos_sync_8944, 0xb9280daau, 0x66ea7c6eu, 0x8944 }
+    { TRKTYP_ratt_dos_sync_8944, 0xb9280daau, 0x66ea7c6eu, 0x8944 },
+    { TRKTYP_ratt_dos_sync_4489, 0xeff478edu, 0xbffb7e5eu, 0x4489 }
 };
 
 static const struct ratt_dos_info *find_ratt_dos_info(uint16_t type)
@@ -61,7 +62,8 @@ static void *ratt_dos_write_raw(
         struct ratt_file *f = (struct ratt_file *)&t2->dat[0xbc];
         if ((t2->type != TRKTYP_ratt_dos_1800) &&
             (t2->type != TRKTYP_ratt_dos_1810) &&
-            (t2->type != TRKTYP_ratt_dos_sync_8944))
+            (t2->type != TRKTYP_ratt_dos_sync_8944) &&
+            (t2->type != TRKTYP_ratt_dos_sync_4489))
             return NULL;
         while (f->name[0] != '\0') {
             uint8_t last_trk = f->first_trk + f->nr_trks - 1;
@@ -175,6 +177,12 @@ struct track_handler ratt_dos_sync_8944_handler = {
     .read_raw = ratt_dos_read_raw
 };
 
+struct track_handler ratt_dos_sync_4489_handler = {
+    .bytes_per_sector = 0x1780,
+    .nr_sectors = 1,
+    .write_raw = ratt_dos_write_raw,
+    .read_raw = ratt_dos_read_raw
+};
 /*
  * Local variables:
  * mode: C

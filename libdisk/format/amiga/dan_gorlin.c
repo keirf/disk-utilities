@@ -1,7 +1,8 @@
 /*
- * disk/typhoon_thompson.c
+ * disk/dan_gorlin.c
  *
- * Custom format as used on Typhoon Thompson by Brøderbund.
+ * Custom format as used on Typhoon Thompson and Prince of Persia 
+ * by Broderbund.
  *
  * Written in 2014 by Keith Krellwitz
  *
@@ -12,14 +13,14 @@
  *  u32 track :: track number
  *  u32 dat[6144/4]
  *
- * TRKTYP_typhoon_thompson data layout:
+ * TRKTYP_dan_gorlin data layout:
  *  u8 sector_data[6144]
  */
 
 #include <libdisk/util.h>
 #include <private/disk.h>
 
-static void *typhoon_write_raw(
+static void *dan_gorlin_write_raw(
     struct disk *d, unsigned int tracknr, struct stream *s)
 {
     struct track_info *ti = &d->di->track[tracknr];
@@ -71,7 +72,7 @@ fail:
     return NULL;
 }
 
-static void typhoon_read_raw(
+static void dan_gorlin_read_raw(
     struct disk *d, unsigned int tracknr, struct tbuf *tbuf)
 {
     struct track_info *ti = &d->di->track[tracknr];
@@ -90,11 +91,11 @@ static void typhoon_read_raw(
 
 }
 
-struct track_handler typhoon_handler = {
+struct track_handler dan_gorlin_handler = {
     .bytes_per_sector = 6144,
     .nr_sectors = 1,
-    .write_raw = typhoon_write_raw,
-    .read_raw = typhoon_read_raw
+    .write_raw = dan_gorlin_write_raw,
+    .read_raw = dan_gorlin_read_raw
 };
 
 /*

@@ -241,6 +241,16 @@ struct track_handler forest_dumb_handler = {
     }
 };
 
+struct track_handler speedway_manager_2_handler = {
+    .bytes_per_sector = 6246*2,
+    .nr_sectors = 1,
+    .write_raw = ak_avalon_protection_2_write_raw,
+    .read_raw = ak_avalon_protection_2_read_raw,
+    .extra_data = & (struct ak_avalon_info) {
+        .checksum = 0xA1C1E3F3,
+        .checksum_addition = 0xa
+    }
+};
 
 /*
  * Local variables:

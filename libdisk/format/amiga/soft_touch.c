@@ -272,7 +272,7 @@ static void soft_touch_read_raw(
         tbuf_bits(tbuf, SPEED_AVG, bc_mfm_even_odd, 32, be32toh(dat[i]));
         sum += be32toh(dat[i]);
     }
-   tbuf_bits(tbuf, SPEED_AVG, bc_mfm_even_odd, 32, dat[ti->len]);
+   tbuf_bits(tbuf, SPEED_AVG, bc_mfm_even_odd, 32, dat[ti->len/4]);
 }
 
 struct track_handler evolution_cryser_handler = {

@@ -86,7 +86,8 @@ struct ipf_img {
 #define IMGF_FLAKEY (1u<<0)
 
 /* Density type codes */
-enum dentype { denNoise=1, denUniform=2, denCopylock=3, denSpeedlock=6 };
+enum dentype { denNoise=1, denUniform=2, denCopylock=3, denSpeedlock=6,
+    denAdamBrierley=8 };
 
 struct ipf_data {
     uint32_t size;  /* ceil(bsize/8) */
@@ -342,10 +343,11 @@ static bool_t __ipf_close(struct disk *d, uint32_t encoder)
             img->dentype = img->dentype ?: denNoise;
         } else {
             /* Basic track metadata. */
-            img->dentype = 
-                track_is_copylock(ti) ? denCopylock :
-                (ti->type == TRKTYP_speedlock) ? denSpeedlock :
-                denUniform;
+             img->dentype = 
+                 track_is_copylock(ti) ? denCopylock :
+                 (ti->type == TRKTYP_speedlock) ? denSpeedlock :
++                (ti->type == TRKTYP_adam_brierley_protection) ? denAdamBrierley :
+                 denUniform;
             img->startbit = ti->data_bitoff - PREPEND_BITS;
             if ((int)img->startbit < 0)
                 img->startbit += ti->total_bits;
