@@ -137,6 +137,12 @@ probe_amiga
 
 "Agresor" = amigados
 
+"Air Supply"
+    0 amigados
+    1 frank_neuhaus_protection
+    2-159 air_supply
+    * ignore
+
 "Air Support"
     * amigados psygnosis_a
 
@@ -327,6 +333,9 @@ probe_amiga
 # Manual Protection
 "Archipelagos US"
     * amigados logotron
+
+"Arena"
+    * amigados arena
 
 "Arkanoid"
     * arkanoid_a arkanoid_b arkanoid_c amigados_long_108800 amigados
@@ -639,6 +648,12 @@ probe_amiga
 
 "Black Dawn Rebirth" = amigagdos
 
+"Black Hornet"
+    0 adam_brierley_boot
+    1 adam_brierley_protection
+    1-159 amigados 
+    * ignore
+
 # The protection may give track length warnings, but the protection
 # check was verfied as working correctly. Will update in the Future
 # to set the track length for those mastered long. 
@@ -873,6 +888,14 @@ probe_amiga
     1-153 cardiaxx
     * ignore
 
+"Carcharodon"
+    0 amigados_long_105500
+    1 carcharodon_table
+    2-151 carcharodon
+    152-158 amigados_long_105500
+    159 carcharodon
+    * ignore
+
 # Original release (SPS 0813) uses Rainbird custom format
 # A subsequent compilation release (SPS 1580) uses AmigaDOS+Copylock
 "Carrier Command"
@@ -1013,6 +1036,12 @@ probe_amiga
 
 "Codename Iceman" = amigados
 
+"Cohort Fighting For Rome"
+    0 adam_brierley_boot
+    1 adam_brierley_protection
+    1-159 amigados 
+    * ignore
+
 "Colonization" = amigados
 
 "Colorado"
@@ -1123,6 +1152,9 @@ probe_amiga
 
 "Crime Does Not Pay"
     * amigados_unknown_length
+
+"Crime Time"
+    * amigados crime_time
 
 "Crossword Constrution Set" = amigados
 
@@ -2429,6 +2461,12 @@ probe_amiga
 "Insanity Fight V2"
     * amigados_long_102200
 
+"Insector Hecti In The Inter Change"
+    0 adam_brierley_boot
+    1 adam_brierley_protection
+    1-159 amigados 
+    * ignore
+
 "Insects In Space" = amigados_copylock
 
 # Empty tracks (and sync words in the Intact track handler) are from the
@@ -2527,6 +2565,7 @@ probe_amiga
 
 "James Pond"
     0 amigados
+    1 protec_longtrack
     2-77 ibm_pc_dd_10sec
     78-81 amigados
     82-159 ibm_pc_dd_10sec
@@ -2707,6 +2746,13 @@ probe_amiga
     1 copylock
     80 amigados
     * ratt_dos_1810
+
+"Knightmare Rolling Demo"
+    0 amigados 
+    2-79 ratt_dos_sync_4489
+    80 amigados
+    81-109 ratt_dos_sync_4489
+    * ignore
 
 "Knights Of The Sky"
     * amigados
@@ -3670,7 +3716,7 @@ probe_amiga
     * amigados prime_mover
 
 "Prince Of Persia"
-    * amigados typhoon
+    * amigados dan_gorlin
 
 "Prison"
     70 amigados prison
@@ -4398,6 +4444,10 @@ probe_amiga
 
 "Speedball 2" = amigados_copylock
 
+"Speedway Manager 2"
+    160 speedway_manager_2
+    * amigados
+
 "Spell Bound"
     0 amigados
     1 protec_longtrack
@@ -4787,6 +4837,10 @@ probe_amiga
     * konami amigados copylock
 
 "Teenage Queen" = infogrames_protected
+
+"Teen Agent"
+    160 teen_agent
+    * amigados
 
 "Temple Of Apshai Trilogy"
     * amigados_unknown_length
@@ -5265,8 +5319,11 @@ probe_amiga
 
 "Twinworld" = blue_byte
 
+"Typhoon" 
+    * amigados typhoon frank_neuhaus_protection
+
 "Typhoon Thompson" 
-    * amigados typhoon
+    * amigados dan_gorlin
 
 "UFO Enemy Unknown" = amigados
 
@@ -5545,6 +5602,9 @@ probe_amiga
     * protec_longtrack rnc_protect_process amigados
 
 "Wizkid" = sensible
+
+"Wizmo"
+    * wizmo_boot_dual amigados wizmo_a wizmo_b wizmo_c
 
 "Wolfchild" = amigados_copylock
 
